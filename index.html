@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Judging Bias SLR Dashboard</title>
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] } } } };
+</script>
+<style>
+  body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  .chev { transition: transform .2s; }
+  tbody tr { transition: background-color .15s; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<!-- HEADER -->
+<header class="bg-slate-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <p class="text-indigo-300 text-xs font-semibold tracking-widest uppercase">Systematic Literature Review · Dashboard</p>
+    <h1 class="mt-2 text-2xl sm:text-3xl font-bold leading-tight">Detecting Judging Bias Patterns in Figure Skating and Other Judged Sports</h1>
+    <p class="mt-3 text-slate-300 text-sm">Emilija Ostasevska · Business Informatics, 2026 · 01.12.2026</p>
+    <nav class="mt-6 flex flex-wrap gap-2 text-xs">
+      <a href="#overview" class="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-indigo-600 transition">Overview</a>
+      <a href="#charts" class="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-indigo-600 transition">Charts</a>
+      <a href="#search" class="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-indigo-600 transition">Search strategy</a>
+      <a href="#matrix" class="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-indigo-600 transition">Literature matrix</a>
+      <a href="#synthesis" class="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-indigo-600 transition">Synthesis &amp; gaps</a>
+      <a href="#bibliography" class="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-indigo-600 transition">Bibliography</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+  <!-- RESEARCH QUESTION + KPIs -->
+  <section id="overview" class="space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 border-l-4 border-l-indigo-600">
+      <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Research question</p>
+      <p class="mt-2 text-lg font-medium text-slate-900 leading-relaxed">What patterns of judging bias (nationalistic favouritism, outlier aversion, difficulty bias) are documented in figure skating and other judged sports, and which data-analytics methods are used to detect them?</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+        <p class="text-xs text-slate-500 font-medium">Records identified</p>
+        <p class="mt-1 text-3xl font-bold text-slate-900">35</p>
+        <p class="text-xs text-slate-400 mt-1">OpenAlex, 3 queries</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+        <p class="text-xs text-slate-500 font-medium">Duplicates removed</p>
+        <p class="mt-1 text-3xl font-bold text-rose-600">−5</p>
+        <p class="text-xs text-slate-400 mt-1">Zotero merge</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+        <p class="text-xs text-slate-500 font-medium">Clean dataset</p>
+        <p class="mt-1 text-3xl font-bold text-slate-900">30</p>
+        <p class="text-xs text-slate-400 mt-1">clean_dataset.ris</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+        <p class="text-xs text-slate-500 font-medium">Full-text analysis</p>
+        <p class="mt-1 text-3xl font-bold text-indigo-600">7</p>
+        <p class="text-xs text-slate-400 mt-1">Elicit, full text available</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+        <p class="text-xs text-slate-500 font-medium">Citation mapping</p>
+        <p class="mt-1 text-3xl font-bold text-indigo-600">+2</p>
+        <p class="text-xs text-slate-400 mt-1">ResearchRabbit</p>
+      </div>
+      <div class="bg-emerald-600 text-white rounded-xl shadow-sm p-4">
+        <p class="text-xs text-emerald-100 font-medium">Included in synthesis</p>
+        <p class="mt-1 text-3xl font-bold">7</p>
+        <p class="text-xs text-emerald-100 mt-1">NotebookLM</p>
+      </div>
+    </div>
+
+    <!-- Consensus meter -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Consensus (Pro) · Consensus Meter, N = 17</p>
+          <p class="mt-1 font-medium text-slate-900">Do international figure skating judges show nationalistic bias toward skaters from their own country?</p>
+        </div>
+        <p class="text-3xl font-bold text-emerald-600">94% Yes</p>
+      </div>
+      <div class="mt-4 flex h-4 rounded-full overflow-hidden bg-slate-100" role="img" aria-label="Yes 94%, Mixed 6%, Possibly 0%, No 0%">
+        <div class="bg-emerald-500" style="width:94%"></div>
+        <div class="bg-amber-400" style="width:6%"></div>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Yes 94%</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Mixed 6%</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>Possibly 0%</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>No 0%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTS -->
+  <section id="charts" class="space-y-4">
+    <h2 class="text-xl font-bold text-slate-900">Visual analytics</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <h3 class="font-semibold text-slate-900">PRISMA funnel</h3>
+        <p class="text-xs text-slate-500">Records at each screening stage</p>
+        <div class="relative h-72 mt-3"><canvas id="funnelChart"></canvas></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <h3 class="font-semibold text-slate-900">Publications by year</h3>
+        <p class="text-xs text-slate-500">Included studies (n = 7)</p>
+        <div class="relative h-72 mt-3"><canvas id="yearChart"></canvas></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="font-semibold text-slate-900">Study distribution</h3>
+            <p class="text-xs text-slate-500" id="doughnutSub">By sport (n = 7)</p>
+          </div>
+        </div>
+        <div class="mt-3 inline-flex rounded-lg bg-slate-100 p-1 text-xs font-medium" role="tablist">
+          <button data-dim="sport" class="dim-btn px-2.5 py-1 rounded-md bg-white shadow-sm text-indigo-700">Sport</button>
+          <button data-dim="bias" class="dim-btn px-2.5 py-1 rounded-md text-slate-600">Bias type</button>
+          <button data-dim="method" class="dim-btn px-2.5 py-1 rounded-md text-slate-600">Method</button>
+        </div>
+        <div class="relative h-60 mt-3"><canvas id="doughnutChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH STRATEGY -->
+  <section id="search" class="space-y-4">
+    <h2 class="text-xl font-bold text-slate-900">Search strategy</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3 text-sm">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Database discovery</p>
+          <p class="mt-1">SearchSmart (Social Sciences, Computer Science, Psychology, Business/Management, Economics; Boolean keyword searching) → <strong>67/100</strong> databases matched.</p>
+          <p class="mt-1 text-slate-500 text-xs">Top: Lens, ABI/Inform, Dimensions, Business Source Premier, Web of Science, Scopus.</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Database used</p>
+          <p class="mt-1"><strong>OpenAlex</strong> (open access, free from home). Filters: Open Access = yes, Type = article, search in title &amp; abstract.</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Citation network (ResearchRabbit)</p>
+          <p class="mt-1">7 seeds → Similar work 20 → 48 results. Added: Zitzewitz 2006 (<em>Nationalism in Winter Sports Judging</em>, central hub) and Zitzewitz 2014 (transparency reform in figure skating judging).</p>
+        </div>
+      </div>
+      <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Boolean queries</p>
+        <div class="rounded-lg border border-slate-200 p-3">
+          <div class="flex justify-between items-center"><span class="text-xs font-semibold text-indigo-700">Query A · Figure skating</span><span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">9 records</span></div>
+          <code class="block mt-2 text-xs text-slate-700 break-words">("figure skating" OR "figure skaters") AND (judges OR judging OR scoring) AND (bias OR favoritism OR nationalistic OR "home advantage" OR collusion OR manipulation)</code>
+        </div>
+        <div class="rounded-lg border border-slate-200 p-3">
+          <div class="flex justify-between items-center"><span class="text-xs font-semibold text-indigo-700">Query B · Judged sports</span><span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">16 records</span></div>
+          <code class="block mt-2 text-xs text-slate-700 break-words">("judging bias" OR "judge bias" OR "nationalistic bias" OR "national bias") AND (sport OR sports OR gymnastics OR skating OR diving)</code>
+        </div>
+        <div class="rounded-lg border border-slate-200 p-3">
+          <div class="flex justify-between items-center"><span class="text-xs font-semibold text-indigo-700">Query C · Analytics methods</span><span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">10 records</span></div>
+          <code class="block mt-2 text-xs text-slate-700 break-words">("figure skating" OR "judged sports" OR gymnastics) AND (judges OR judging) AND ("machine learning" OR "anomaly detection" OR "statistical analysis" OR "outlier")</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LITERATURE MATRIX -->
+  <section id="matrix" class="space-y-4">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Literature matrix</h2>
+        <p class="text-sm text-slate-500">Click a row to open the paper's DOI in a new tab.</p>
+      </div>
+      <p class="text-xs text-slate-500"><span id="rowCount">7</span> of 7 studies shown</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 border-b border-slate-200">
+        <input id="searchInput" type="search" placeholder="Search authors, methods, findings…" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <select id="sportFilter" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="">All sports</option></select>
+        <select id="biasFilter" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="">All bias types</option></select>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="px-4 py-3 font-semibold cursor-pointer select-none" data-sort="year">Year ↕</th>
+              <th class="px-4 py-3 font-semibold">Authors</th>
+              <th class="px-4 py-3 font-semibold">Sport</th>
+              <th class="px-4 py-3 font-semibold">Method</th>
+              <th class="px-4 py-3 font-semibold">Bias type</th>
+              <th class="px-4 py-3 font-semibold min-w-[16rem]">Main finding</th>
+              <th class="px-4 py-3 font-semibold">DOI</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+        <p id="emptyState" class="hidden p-6 text-center text-sm text-slate-500">No studies match the current filters.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYNTHESIS & GAPS -->
+  <section id="synthesis" class="space-y-4">
+    <h2 class="text-xl font-bold text-slate-900">Synthesis &amp; research gaps</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Synthesis paragraph · Paperpal-polished</p>
+        <p class="mt-3 text-slate-700 leading-relaxed text-[15px]">Evidence of nationalistic bias in judged sports is consistent in direction but varies in magnitude and consequence. In gymnastics, Heiniger and Mercier (2021) detect significant same-nationality favouritism and show that the removal of potentially biased marks would change the final rankings in 42% of all-around finals, including one podium. In figure skating, Lee (2007) documents "outlier aversion", whereby judges strategically adjust their marks towards the panel consensus. By contrast, Lyngstad et al. (2020) find a statistically significant but very small nationalistic premium in ski jumping that does not alter competition outcomes, while Fung et al. (2025) report no significant effect of judge nationality on vault execution scores (β = −0.008, p = 0.297). Song et al. (2025) further find that favouritism occurs in routine diving rounds but disappears in high-stakes "risk zones". These contradictions suggest that judging bias is context-dependent and that post-hoc, single-event analyses are insufficient, indicating a need for longitudinal, real-time anomaly-detection systems to support judging integrity.</p>
+      </div>
+      <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-rose-600">Contradictions in the evidence · NotebookLM</p>
+        <ul class="mt-3 space-y-3 text-sm text-slate-700">
+          <li><span class="font-semibold text-slate-900">Size of bias:</span> substantial (Heiniger &amp; Mercier 2021; Lee 2007) vs very small (Lyngstad 2020) vs none (Fung 2025).</li>
+          <li><span class="font-semibold text-slate-900">Effect on rankings:</span> 42% of finals change (Heiniger &amp; Mercier) vs no effect on outcomes (Lyngstad; Song; Fung).</li>
+          <li><span class="font-semibold text-slate-900">Reforms:</span> anonymity increased score dispersion / information loss (Lee) vs IJS made judging more precise (Yordanova) vs IJS failed to prevent difficulty bias (Cheng &amp; Gonzalez).</li>
+          <li><span class="font-semibold text-slate-900">Motive:</span> strategic conformity (Lee; Heiniger &amp; Mercier) vs conscious fairness under pressure (Song).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 border-t-4 border-t-emerald-500">
+        <p class="text-xs font-bold text-emerald-600">GAP 1</p>
+        <h3 class="mt-1 font-semibold text-slate-900">Real-time decision support</h3>
+        <p class="mt-2 text-sm text-slate-600">Real-time decision-support systems and live anomaly detection for judge scoring (current analyses are offline, post-competition).</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 border-t-4 border-t-emerald-500">
+        <p class="text-xs font-bold text-emerald-600">GAP 2</p>
+        <h3 class="mt-1 font-semibold text-slate-900">Multimodal data fusion</h3>
+        <p class="mt-2 text-sm text-slate-600">Combining biomechanical/computer-vision data with scoring logs to separate true performance from difficulty bias.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 border-t-4 border-t-emerald-500">
+        <p class="text-xs font-bold text-emerald-600">GAP 3</p>
+        <h3 class="mt-1 font-semibold text-slate-900">Longitudinal predictive analytics</h3>
+        <p class="mt-2 text-sm text-slate-600">Longitudinal predictive analytics of individual judges across events and rule cycles (current studies use single events).</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Citation verification · NotebookLM</p>
+      <ul class="mt-3 divide-y divide-slate-100 text-sm">
+        <li class="py-2 flex flex-wrap items-center justify-between gap-2"><span>Fung 2025, β = −0.008, p = 0.297</span><span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Verified</span></li>
+        <li class="py-2 flex flex-wrap items-center justify-between gap-2"><span>Lyngstad 2020, r<sub>s</sub> = −0.823 <span class="text-slate-400">(value exists, citation anchor pointed to Introduction)</span></span><span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Partially verified</span></li>
+        <li class="py-2 flex flex-wrap items-center justify-between gap-2"><span>Heiniger &amp; Mercier 2021, "without comprehensive technical assistance"</span><span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Verified</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- BIBLIOGRAPHY -->
+  <section id="bibliography">
+    <details class="bg-white rounded-2xl border border-slate-200 shadow-sm group">
+      <summary class="flex items-center justify-between p-5">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">APA 7th bibliography</h2>
+          <p class="text-sm text-slate-500">7 references · exported from Zotero</p>
+        </div>
+        <svg class="chev w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div class="px-5 pb-5">
+        <div class="flex justify-end mb-3">
+          <button id="copyBib" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">Copy all</button>
+        </div>
+        <ol id="bibList" class="space-y-3 text-sm text-slate-700"></ol>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="border-t border-slate-200 mt-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-xs text-slate-500">
+    Tools: SearchSmart · OpenAlex · Zotero · Elicit · ResearchRabbit · Consensus · NotebookLM · Paperpal. All figures are taken from the verified review data.
+  </div>
+</footer>
+
+<script>
+const papers = [
+  { year: 2007, authors: "Lee", sport: "Figure skating", method: "Dynamic panel GMM, probit", methodGroup: "Regression / econometric", bias: "Outlier aversion", finding: "Judges move scores toward panel consensus after outlying marks", doi: "10.1177/1527002507299203" },
+  { year: 2020, authors: "Lyngstad, Härkönen, Rønneberg", sport: "Ski jumping", method: "Fixed-effects regression", methodGroup: "Regression / econometric", bias: "Nationalistic bias", finding: "Small significant premium, does not change rankings", doi: "10.1080/16138171.2020.1792628" },
+  { year: 2021, authors: "Heiniger, Mercier", sport: "Gymnastics", method: "Heteroscedastic marking score, outlier detection", methodGroup: "Outlier detection", bias: "National bias, accuracy", finding: "Removing biased marks changes 42% of all-around final rankings", doi: "10.1515/jqas-2019-0113" },
+  { year: 2022, authors: "Yordanova", sport: "Figure skating", method: "Descriptive stats, Pearson correlation", methodGroup: "Descriptive / correlation", bias: "Structural dependence of scores (IJS)", finding: "Strong correlation of technical and total scores after IJS", doi: "10.37393/jass.2022.02.6" },
+  { year: 2022, authors: "Cheng, Gonzalez", sport: "Figure skating", method: "Linear regression (R²)", methodGroup: "Regression / econometric", bias: "Difficulty bias (TES → PCS)", finding: "R² = 0.889–0.944 between TES and PCS", doi: "10.5149/ms.1220" },
+  { year: 2025, authors: "Song, Lin, Li, Yao", sport: "Diving", method: "Permutation tests, t-tests", methodGroup: "Hypothesis testing", bias: "Nationalistic bias / anti-bias", finding: "Bias in non-risk rounds, none in risk zones", doi: "10.54254/2755-2721/2024.20583" },
+  { year: 2025, authors: "Fung, Han, Mickevics", sport: "Gymnastics (vault)", method: "Structural equation modelling", methodGroup: "Structural equation modelling", bias: "National bias", finding: "No significant effect (β = −0.008, p = 0.297)", doi: "10.1038/s41598-025-05939-5" }
+];
+
+// Grouping used only for the doughnut "Bias type" view
+const biasGroup = b => /nation/i.test(b) ? "Nationalistic / national bias" : b.replace(/ \(.*\)$/, "");
+const sportGroup = s => s.replace(/ \(.*\)$/, "");
+
+const bibliography = [
+  { html: "Cheng, D., & Gonzalez, J. (2022). Technical and Program Component scores frozen together: Difficulty bias and outcome prediction in international figure skating. <em>Maths and Sports, 4</em>(1).", doi: "10.5149/ms.1220" },
+  { html: "Fung, S., Han, Y.-S., & Mickevics, A. (2025). Using structural equation modelling to reassess bias in judging the vault event in men’s artistic gymnastics. <em>Scientific Reports, 15</em>(1), 22011–22011.", doi: "10.1038/s41598-025-05939-5" },
+  { html: "Heiniger, S., & Mercier, H. (2021). Judging the judges: Evaluating the accuracy and national bias of international gymnastics judges. <em>Journal of Quantitative Analysis in Sports, 17</em>(4), 289–305.", doi: "10.1515/jqas-2019-0113" },
+  { html: "Lee, J. (2007). Outlier Aversion in Subjective Evaluation: Evidence From World Figure Skating Championships. <em>Journal of Sports Economics, 9</em>(2), 141–159.", doi: "10.1177/1527002507299203" },
+  { html: "Lyngstad, T., Härkönen, J., & Rønneberg, L. (2020). Nationalistic bias in sport performance evaluations: An example from the ski jumping world cup. <em>European Journal for Sport and Society, 17</em>(3), 250–264.", doi: "10.1080/16138171.2020.1792628" },
+  { html: "Song, K., Lin, X., Li, J., & Yao, Y. (2025). Judging Bias in Olympic Diving: Fairness at Risk Zones During the Tokyo 2021 Games. <em>Applied and Computational Engineering, 131</em>(1), 212–221.", doi: "10.54254/2755-2721/2024.20583" },
+  { html: "Yordanova, T. (2022). JUDGING RESULTS IN FIGURE SKATING AFTER THE ISU JUDGING SYSTEM WAS INTRODUCED IN 2004. <em>Journal of Applied Sports Sciences, 6</em>(2), 64–76.", doi: "10.37393/jass.2022.02.6" }
+];
+
+const C = { indigo: "#4f46e5", indigoLight: "#818cf8", emerald: "#10b981", slate: "#64748b", grid: "#e2e8f0" };
+const palette = ["#4f46e5", "#10b981", "#0ea5e9", "#f59e0b", "#e11d48", "#8b5cf6"];
+Chart.defaults.font.family = "Inter, ui-sans-serif, system-ui, sans-serif";
+Chart.defaults.color = "#475569";
+
+const countBy = (arr, fn) => arr.reduce((m, x) => (m[fn(x)] = (m[fn(x)] || 0) + 1, m), {});
+
+// PRISMA funnel (horizontal bars)
+new Chart(document.getElementById("funnelChart"), {
+  type: "bar",
+  data: {
+    labels: ["Identified", "After deduplication", "Full-text analysis", "+ Citation mapping", "Included in synthesis"],
+    datasets: [{
+      data: [35, 30, 7, 2, 7],
+      backgroundColor: ["#334155", "#475569", C.indigo, C.indigoLight, C.emerald],
+      borderRadius: 6, barThickness: 28
+    }]
+  },
+  options: {
+    indexAxis: "y", maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` n = ${c.raw}` } } },
+    scales: { x: { beginAtZero: true, grid: { color: C.grid } }, y: { grid: { display: false } } }
+  }
+});
+
+// Publications by year
+const yearCounts = countBy(papers, p => p.year);
+const years = Object.keys(yearCounts).sort();
+new Chart(document.getElementById("yearChart"), {
+  type: "bar",
+  data: { labels: years, datasets: [{ label: "Studies", data: years.map(y => yearCounts[y]), backgroundColor: C.indigo, borderRadius: 6, maxBarThickness: 44 }] },
+  options: {
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { afterLabel: c => papers.filter(p => String(p.year) === c.label).map(p => p.authors).join("; ") } }
+    },
+    scales: { y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 }, grid: { color: C.grid } }, x: { grid: { display: false } } }
+  }
+});
+
+// Doughnut with dimension toggle
+const dims = {
+  sport: { fn: p => sportGroup(p.sport), sub: "By sport (n = 7)" },
+  bias: { fn: p => biasGroup(p.bias), sub: "By bias type (n = 7)" },
+  method: { fn: p => p.methodGroup, sub: "By method family (n = 7)" }
+};
+const doughnut = new Chart(document.getElementById("doughnutChart"), {
+  type: "doughnut",
+  data: { labels: [], datasets: [{ data: [], backgroundColor: palette, borderColor: "#fff", borderWidth: 2 }] },
+  options: {
+    maintainAspectRatio: false, cutout: "58%",
+    plugins: { legend: { position: "bottom", labels: { boxWidth: 10, boxHeight: 10, font: { size: 11 } } } }
+  }
+});
+function setDim(key) {
+  const counts = countBy(papers, dims[key].fn);
+  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  doughnut.data.labels = entries.map(e => e[0]);
+  doughnut.data.datasets[0].data = entries.map(e => e[1]);
+  doughnut.update();
+  document.getElementById("doughnutSub").textContent = dims[key].sub;
+  document.querySelectorAll(".dim-btn").forEach(b => {
+    const on = b.dataset.dim === key;
+    b.className = "dim-btn px-2.5 py-1 rounded-md " + (on ? "bg-white shadow-sm text-indigo-700" : "text-slate-600");
+  });
+}
+document.querySelectorAll(".dim-btn").forEach(b => b.addEventListener("click", () => setDim(b.dataset.dim)));
+setDim("sport");
+
+// Literature matrix
+const tbody = document.getElementById("matrixBody");
+const searchInput = document.getElementById("searchInput");
+const sportFilter = document.getElementById("sportFilter");
+const biasFilter = document.getElementById("biasFilter");
+let sortAsc = true;
+
+[...new Set(papers.map(p => sportGroup(p.sport)))].sort().forEach(s => sportFilter.add(new Option(s, s)));
+[...new Set(papers.map(p => biasGroup(p.bias)))].sort().forEach(s => biasFilter.add(new Option(s, s)));
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const sportBadge = s => {
+  const map = { "Figure skating": "bg-indigo-50 text-indigo-700", "Gymnastics": "bg-emerald-50 text-emerald-700", "Ski jumping": "bg-sky-50 text-sky-700", "Diving": "bg-amber-50 text-amber-700" };
+  return map[sportGroup(s)] || "bg-slate-100 text-slate-700";
+};
+
+function renderTable() {
+  const q = searchInput.value.trim().toLowerCase();
+  const sp = sportFilter.value, bi = biasFilter.value;
+  const rows = papers
+    .filter(p => (!sp || sportGroup(p.sport) === sp) && (!bi || biasGroup(p.bias) === bi))
+    .filter(p => !q || Object.values(p).join(" ").toLowerCase().includes(q))
+    .sort((a, b) => sortAsc ? a.year - b.year : b.year - a.year);
+
+  tbody.innerHTML = rows.map(p => `
+    <tr class="hover:bg-indigo-50/60 cursor-pointer" data-doi="${esc(p.doi)}" tabindex="0" title="Open https://doi.org/${esc(p.doi)}">
+      <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${p.year}</td>
+      <td class="px-4 py-3 whitespace-nowrap">${esc(p.authors)}</td>
+      <td class="px-4 py-3"><span class="inline-block whitespace-nowrap text-xs font-medium px-2 py-0.5 rounded-full ${sportBadge(p.sport)}">${esc(p.sport)}</span></td>
+      <td class="px-4 py-3 text-slate-600">${esc(p.method)}</td>
+      <td class="px-4 py-3 text-slate-600">${esc(p.bias)}</td>
+      <td class="px-4 py-3 text-slate-800">${esc(p.finding)}</td>
+      <td class="px-4 py-3 text-indigo-600 text-xs whitespace-nowrap underline decoration-dotted">${esc(p.doi)} ↗</td>
+    </tr>`).join("");
+  document.getElementById("rowCount").textContent = rows.length;
+  document.getElementById("emptyState").classList.toggle("hidden", rows.length > 0);
+}
+const openDoi = tr => tr && window.open("https://doi.org/" + tr.dataset.doi, "_blank", "noopener");
+tbody.addEventListener("click", e => openDoi(e.target.closest("tr")));
+tbody.addEventListener("keydown", e => { if (e.key === "Enter") openDoi(e.target.closest("tr")); });
+[searchInput, sportFilter, biasFilter].forEach(el => el.addEventListener("input", renderTable));
+document.querySelector('[data-sort="year"]').addEventListener("click", () => { sortAsc = !sortAsc; renderTable(); });
+renderTable();
+
+// Bibliography
+document.getElementById("bibList").innerHTML = bibliography.map(b => `
+  <li class="pl-8 -indent-8 leading-relaxed">${b.html} <a href="https://doi.org/${b.doi}" target="_blank" rel="noopener" class="text-indigo-600 hover:underline break-all">https://doi.org/${b.doi}</a></li>`).join("");
+document.getElementById("copyBib").addEventListener("click", async e => {
+  const text = [...document.querySelectorAll("#bibList li")].map(li => li.innerText.trim()).join("\n");
+  try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied ✓"; }
+  catch { e.target.textContent = "Copy failed"; }
+  setTimeout(() => e.target.textContent = "Copy all", 1800);
+});
+</script>
+</body>
+</html>
